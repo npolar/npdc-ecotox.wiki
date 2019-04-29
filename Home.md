@@ -11,4 +11,4 @@ Create a new template based on the variables needed. Go through the list of pred
 
 #How to get data back
 
-* Go to http://api-test.data.npolar.no/ecotox/fieldwork/?q=
+* Go to http://api-test.data.npolar.no/ecotox/fieldwork/?q=  Drill in on the data you need, f.ex. those connected with your template id number and select "csv" to get a full listing. Copy the data and import to excel.
