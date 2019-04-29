@@ -7,4 +7,4 @@ Create a new template based on the variables needed. Go through the list of pred
 
 * Register the dataset at https://data.npolar.no/dataset if not already described.  Add a description of variables, explanations etc if not self explanatory.
 
-* Fill in expedition (parent) in https://data.npolar.no/expedition if it makes sense to combine your data with other researcher's data taken at the same time and place.
+* Fill in expedition information (parent of dataset) in https://data.npolar.no/expedition if it makes sense to combine your data with other researcher's data taken at the same time and place.
