@@ -5,6 +5,6 @@
 Go to https://data.npolar.no/ecotox  and choose "template" in the upper left corner.
 Create a new template based on the variables needed. Go through the list of predefined variables and add your own in addition.
 
-* Register the dataset in https://data.npolar.no/dataset and add a description of vaiables etc if not self explanatory.
+* Register the dataset at https://data.npolar.no/dataset if not already described.  Add a description of variables, explanations etc if not self explanatory.
 
 * Fill in expedition (parent) in https://data.npolar.no/expedition if it makes sense to combine your data with other researcher's data taken at the same time and place.
