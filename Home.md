@@ -9,6 +9,6 @@ Create a new template based on the variables needed. Go through the list of pred
 * Fill in expedition information (parent of dataset) in https://data.npolar.no/expedition if it makes sense to combine your data with other researcher's data taken at the same time and place.
 
 
-#How to get data back
+# How to get data back
 
 * Go to http://api-test.data.npolar.no/ecotox/fieldwork/?q=  Drill in on the data you need, f.ex. those connected with your template id number and select "csv" to get a full listing. Copy the data and import to excel.
