@@ -13,7 +13,7 @@ Name the template:
 
    At the bottom of the page is the additional variables others have chosen. Please go through the list and use the same names of the variables if you use the same variable. 
 
-   ![Control select alternatives](https://github.com/npolar/npdc-ecotox/blob/master/docs/img/wiki-ecotox-additional fields.jpg)
+   ![Control select alternatives](https://github.com/npolar/npdc-ecotox/blob/master/docs/img/wiki-ecotox-additional%20fields.jpg)
 
    Finally add your own as needed. 
 
