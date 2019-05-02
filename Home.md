@@ -7,10 +7,15 @@ Name the template:
 
    Use underscore to separate words f.ex. KS_GLGU_SEATRACK_2019_Kongsfjorden
 
-   Create a new template based on the variables needed. Go through the list of predefined variables first. Save the result and check the variables selected that the fields you need are included. See image below.
+   Create a new template based on the variables needed. Check off the parameters in the list of predefined variables first. Save the result and check that select alternatives for your selected fields are included. See image below.
 
+   ![Go through previously created additional fields](https://github.com/npolar/npdc-ecotox/docs/img/wiki-ecotox1.jpg)
 
-   At the bottom of the page is the additional variables others have chosen. Please go through the list and use the same names of the variables if you use a similar field. Finally add your own as needed. 
+   At the bottom of the page is the additional variables others have chosen. Please go through the list and use the same names of the variables if you use the same variable. 
+
+   ![Control select alternatives](https://github.com/npolar/npdc-ecotox/docs/img/wiki-ecotox-additional fields.jpg)
+
+   Finally add your own as needed. 
 
 2) Register the dataset at https://data.npolar.no/dataset if not already described.  Add a description of variables, explanations etc if not self explanatory.
 
