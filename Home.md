@@ -9,11 +9,11 @@ Name the template:
 
    Create a new template based on the variables needed. Check off the parameters in the list of predefined variables first. Save the result and check that select alternatives for your selected fields are included. See image below.
 
-   ![Go through previously created additional fields](https://github.com/npolar/npdc-ecotox/docs/img/wiki-ecotox1.jpg)
+   ![Go through previously created additional fields](https://github.com/npolar/npdc-ecotox/blob/master/docs/img/wiki-ecotox1.jpg)
 
    At the bottom of the page is the additional variables others have chosen. Please go through the list and use the same names of the variables if you use the same variable. 
 
-   ![Control select alternatives](https://github.com/npolar/npdc-ecotox/docs/img/wiki-ecotox-additional fields.jpg)
+   ![Control select alternatives](https://github.com/npolar/npdc-ecotox/blob/master/docs/img/wiki-ecotox-additional fields.jpg)
 
    Finally add your own as needed. 
 
