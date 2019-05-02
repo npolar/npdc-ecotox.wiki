@@ -1,6 +1,6 @@
 # How to fill in the ecotox database
 
-* Find your list of fields variables. Go to https://data.npolar.no/ecotox and choose "template" in the upper left corner.
+1) Find your list of fields variables. Go to https://data.npolar.no/ecotox and choose "template" in the upper left corner.
 Name the template <your initials>_<species>_<project name or description>
 Use underscore to separate words
 F.ex. KS_GLGU_SEATRACK_2019_Kongsfjorden
@@ -9,13 +9,13 @@ Create a new template based on the variables needed. Go through the list of pred
 
 At the bottom of the page is the additional variables others have chosen. Please go through the list and use the same names of the variables if you use a similar field. Finally add your own as needed. 
 
-* Register the dataset at https://data.npolar.no/dataset if not already described.  Add a description of variables, explanations etc if not self explanatory.
+2) Register the dataset at https://data.npolar.no/dataset if not already described.  Add a description of variables, explanations etc if not self explanatory.
 
-* Fill in expedition information (parent of dataset) in https://data.npolar.no/expedition if it makes sense to combine your data with other researcher's data taken at the same time and place.
+3) Fill in expedition information (parent of dataset) in https://data.npolar.no/expedition if it makes sense to combine your data with other researcher's data taken at the same time and place.
 
 
 # How to get data back
 
-* At the moment the ecotox database is closed so you need to ask internally for your data.
+1) At the moment the ecotox database is closed so you need to ask internally for your data.
 
-* In the future: Go to http://api-test.data.npolar.no/ecotox/fieldwork/?q=  Drill in on the data you need, f.ex. those connected with your template id number and select "csv" to get a full listing. Copy the data and import to excel.
+2) In the future: Go to http://api-test.data.npolar.no/ecotox/fieldwork/?q=  Drill in on the data you need, f.ex. those connected with your template id number and select "csv" to get a full listing. Copy the data and import to excel.
