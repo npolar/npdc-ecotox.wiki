@@ -5,9 +5,9 @@ Name the template <your initials>_<species>_<project name or description>
 Use underscore to separate words
 F.ex. KS_GLGU_SEATRACK_2019_Kongsfjorden
 
-Create a new template based on the variables needed. Go through the list of predefined variables first. Save the result and check the variables selected that the fields you need are included.
+   Create a new template based on the variables needed. Go through the list of predefined variables first. Save the result and check the variables selected that the fields you need are included.
 
-At the bottom of the page is the additional variables others have chosen. Please go through the list and use the same names of the variables if you use a similar field. Finally add your own as needed. 
+   At the bottom of the page is the additional variables others have chosen. Please go through the list and use the same names of the variables if you use a similar field. Finally add your own as needed. 
 
 2) Register the dataset at https://data.npolar.no/dataset if not already described.  Add a description of variables, explanations etc if not self explanatory.
 
