@@ -1,7 +1,6 @@
 # How to fill in the ecotox database
 
-* Find your list of variables to fill in during field work.
-Go to https://data.npolar.no/ecotox  and choose "template" in the upper left corner.
+* Find your list of fields variables. Go to https://data.npolar.no/ecotox and choose "template" in the upper left corner.
 Name the template <your initials>_<species>_<project name or description>
 Use underscore to separate words
 F.ex. KS_GLGU_SEATRACK_2019_Kongsfjorden
