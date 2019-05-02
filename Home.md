@@ -7,7 +7,8 @@ Name the template:
 
    Use underscore to separate words f.ex. KS_GLGU_SEATRACK_2019_Kongsfjorden
 
-   Create a new template based on the variables needed. Go through the list of predefined variables first. Save the result and check the variables selected that the fields you need are included.
+   Create a new template based on the variables needed. Go through the list of predefined variables first. Save the result and check the variables selected that the fields you need are included. See image below.
+
 
    At the bottom of the page is the additional variables others have chosen. Please go through the list and use the same names of the variables if you use a similar field. Finally add your own as needed. 
 
