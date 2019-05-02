@@ -19,7 +19,7 @@ Name the template:
 
    Finally add your own as needed. 
 
-2) Register the dataset at https://data.npolar.no/dataset if not already described.  Add a description of variables, explanations etc if not self explanatory.
+2) Register the dataset at https://data.npolar.no/dataset if not already described.  Describe the variables here if not self explanatory.
 
 3) Mostly cruise-based fieldwork: Fill in expedition information (parent of dataset) in https://data.npolar.no/expedition to combine your data with other researcher's data taken at the same time and place. 
 
