@@ -13,7 +13,7 @@ Name the template:
 
     Also, for parameters placename, latitude and longitude it is possible to use autocomplete from Svalbard placenames if selected.
 
-   At the bottom of the page is the additional variables others have chosen. Please go through the list and use the same variable names if you need them. If a variable name occur often in excel sheets, it should be included in the list of predefined variables. 
+   At the bottom of the page is the additional variables others have chosen. Please go through the list and use the same variable names if you need them. If a variable name occur often in excel sheets, the technical staff should be contacted to include it in the list of predefined variables. 
 
    ![Control select alternatives](https://github.com/npolar/npdc-ecotox/blob/master/docs/img/wiki-ecotox-additional%20fields.jpg)
 
@@ -26,6 +26,6 @@ Name the template:
 
 # How to get data back
 
-1) At the moment the ecotox database is closed so you need to ask internally for your data.
+1) At the moment the ecotox database is closed so you need to ask technically responsible for your data.
 
 2) In the future: Go to http://api-test.data.npolar.no/ecotox/fieldwork/?q=  Drill in on the data you need, f.ex. those connected with your template id number and select "csv" to get a full listing. Copy the data and import to excel.
