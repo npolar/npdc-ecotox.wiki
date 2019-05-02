@@ -2,9 +2,10 @@
 
 1) Find your list of fields variables. Go to https://data.npolar.no/ecotox and choose "template" in the upper left corner.
 Name the template: 
+
    \<your initials>\_\<species>\_\<project name or description> 
-   Use underscore to separate words f.ex. 
-   KS_GLGU_SEATRACK_2019_Kongsfjorden
+
+   Use underscore to separate words f.ex. KS_GLGU_SEATRACK_2019_Kongsfjorden
 
    Create a new template based on the variables needed. Go through the list of predefined variables first. Save the result and check the variables selected that the fields you need are included.
 
