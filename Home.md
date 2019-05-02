@@ -17,7 +17,7 @@ Name the template:
 
    ![Control select alternatives](https://github.com/npolar/npdc-ecotox/blob/master/docs/img/wiki-ecotox-additional%20fields.jpg)
 
-   Finally add your own as needed. 
+   Finally add your own additional variables as needed. 
 
 2) Register the dataset at https://data.npolar.no/dataset if not already described.  Describe the variables here if not self explanatory.
 
