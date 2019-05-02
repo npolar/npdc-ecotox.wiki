@@ -13,7 +13,7 @@ Name the template:
 
     Also, for parameters placename, latitude and longitude it is possible to use autocomplete from Svalbard placenames if selected.
 
-   At the bottom of the page is the additional variables others have chosen. Please go through the list and use the same names of the variables if you use the same variable. 
+   At the bottom of the page is the additional variables others have chosen. Please go through the list and use the same variable names if you need them. If a variable name occur often in excel sheets, it should be included in the list of predefined variables. 
 
    ![Control select alternatives](https://github.com/npolar/npdc-ecotox/blob/master/docs/img/wiki-ecotox-additional%20fields.jpg)
 
