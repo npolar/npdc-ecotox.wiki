@@ -11,6 +11,9 @@ f.ex. "KS_COEI_MILKYS_2019_Kongsfjorden"
 8) Only use additional parameters if you think it is experimental data unlikely to be copied by others. If so, please check the parameter list and reuse parameter names whereever possible.
 9) Units. The database does not have own columns for units - hence use the following units:
 
+volume - liter
+
+
 
 
 # How to fill in the ecotox database
