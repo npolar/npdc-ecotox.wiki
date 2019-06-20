@@ -1,20 +1,35 @@
 # Standards for data input
 
 1) Use "." as decimal separator for numbers.
-2) Use decimal degrees for latitude and longitude.
-3) Use Svalbard placenames (check correct spelling) whenever it applies.
-4) Write in English unless Norwegian is specifically demanded.
-5) Use the following template for titles if possible: <your first letters>_<species abbr 4 letters>_<project acronym>_<start year>_<placename>,
+2) Use Svalbard placenames (check correct spelling) whenever it applies.
+3) Write in English unless Norwegian is specifically demanded.
+4) Use the following template for titles if possible: <your first letters>_<species abbr 4 letters>_<project acronym>_<start year>_<placename>,
 f.ex. "KS_COEI_MILKYS_2019_Kongsfjorden"
-6) For additional parameters, please check parameter list and reuse parameter names if possible.
-7) Use underscore ("_") to connect words in title and for additional parameters. Use small letters throughout (except placenames and title).
-8) Only use additional parameters if you think it is experimental data unlikely to be copied by others. If so, please check the parameter list and reuse parameter names whereever possible.
-9) Please create metadata for the dataset. You can do this here: https://data.npolar.no/dataset/ Under links, please include the link for the fieldwork, address similar to https://data.npolar.no/ecotox/fieldwork/<id>/edit f.ex.
+5) For additional parameters, please check parameter list and reuse parameter names if possible.
+6) Use underscore ("_") to connect words in title and for additional parameters. Use small letters throughout (except placenames and title).
+7) Only use additional parameters if you think it is experimental data unlikely to be copied by others. If so, please check the parameter list and reuse parameter names whereever possible.
+8) Please create metadata for the dataset. You can do this here: https://data.npolar.no/dataset/ Under links, please include the link for the fieldwork, address similar to https://data.npolar.no/ecotox/fieldwork/<id>/edit f.ex.
 https://data.npolar.no/ecotox/fieldwork/3a7ce1ca-cae2-4e0e-a2ec-423e9017a752/edit
 9) Please include reference. Although this will have to be added later, it is informative to connect a dataset with publications.
-9) Units. The database does not have own columns for units - hence use the following units:
+10) Units. The database does not have own columns for units - hence use the following units:
 
 volume - liter
+latitude,longitude - decimal degrees
+weight - kg
+girth - cm?
+length - cm?
+tarsus - cm?
+bill - cm?
+bill height - cm?
+scull - cm?
+wing - cm?
+egg length - cm, mm?
+egg width - 
+blubber thickness back -
+tusk volume -
+tusk length -
+tusk girth -
+caudal length -
 
 
 
