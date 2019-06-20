@@ -1,15 +1,16 @@
 # Standards for data input
 
-1) Use "." as decimal separator.
-2) use decimal degrees for latitude and longitude
-3) use Svalbard placenames whenever possible.
-4) write in English unless Norwegian is specifically demanded.
-5) use small letters throughout (except placenames and title).
-6) Title suggestions: <your first letters>_<species abbr 4 letters>_<project acronym>_<start year>_<placename>,
+1) Use "." as decimal separator for numbers.
+2) Use decimal degrees for latitude and longitude.
+3) Use Svalbard placenames (check correct spelling) whenever it applies.
+4) Write in English unless Norwegian is specifically demanded.
+5) Use the following template for titles if possible: <your first letters>_<species abbr 4 letters>_<project acronym>_<start year>_<placename>,
 f.ex. "KS_COEI_MILKYS_2019_Kongsfjorden"
-7) for additional parameters, please check parameter list and reuse parameter names if possible.
-8) use underscore ("_") to connect words in title and for additional parameters.
-9) Only use additional parameters if you think it is experimental data unlikely to be copied by others. If so, please check parameter list and reuse parameter names whereever possible.
+6) For additional parameters, please check parameter list and reuse parameter names if possible.
+7) Use underscore ("_") to connect words in title and for additional parameters. Use small letters throughout (except placenames and title).
+8) Only use additional parameters if you think it is experimental data unlikely to be copied by others. If so, please check the parameter list and reuse parameter names whereever possible.
+9) Units. The database does not have own columns for units - hence use the following units:
+
 
 
 # How to fill in the ecotox database
