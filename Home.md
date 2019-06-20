@@ -9,6 +9,9 @@ f.ex. "KS_COEI_MILKYS_2019_Kongsfjorden"
 6) For additional parameters, please check parameter list and reuse parameter names if possible.
 7) Use underscore ("_") to connect words in title and for additional parameters. Use small letters throughout (except placenames and title).
 8) Only use additional parameters if you think it is experimental data unlikely to be copied by others. If so, please check the parameter list and reuse parameter names whereever possible.
+9) Please create metadata for the dataset. You can do this here: https://data.npolar.no/dataset/ Under links, please include the link for the fieldwork, address similar to https://data.npolar.no/ecotox/fieldwork/<id>/edit f.ex.
+https://data.npolar.no/ecotox/fieldwork/3a7ce1ca-cae2-4e0e-a2ec-423e9017a752/edit
+9) Please include reference. Although this will have to be added later, it is informative to connect a dataset with publications.
 9) Units. The database does not have own columns for units - hence use the following units:
 
 volume - liter
