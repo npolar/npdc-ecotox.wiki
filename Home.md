@@ -65,3 +65,6 @@ Name the template:
 ## Via mapview
 
 ## Via the API (R language)
+```rlang
+library(httr)
+```
