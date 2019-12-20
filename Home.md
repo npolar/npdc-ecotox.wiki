@@ -66,5 +66,43 @@ Name the template:
 
 ## Via the API (R language)
 ```rlang
-library(httr)
+#First we fetch the files from the API:
+> library(httr)
+> fieldwork_json <- GET("https://api.npolar.no/ecotox/fieldwork/?q=&filter-files.filename=polarmake_jan_ove_2008_lipid_pops.xls&format=json")
+> lab_json <- GET("https://api.npolar.no/lab/ecotox/?q=&filter-files.filename=Polarmake_Jan_Ove_2008_lipid_POPs.xls&format=json")
+
+> fieldwork_list <- (content(fieldwork_json))
+> lab_list <- (content(lab_json))
+
+> fieldwork = fieldwork_list[['feed']][['entries']]
+> lab = lab_list[['feed']][['entries']]
+
+#Now we have two lists. We wish to convert them to data frames.
+> fieldwork_df <- data.frame(matrix(unlist(fieldwork), nrow=length(fieldwork),byrow=T), stringsAsFactors=FALSE)
+> lab_df <- data.frame(matrix(unlist(lab), nrow=length(lab),byrow=T), stringsAsFactors=FALSE)
+
+#What binds the two files together is the field "database_sample_id_base". let's call it "id".
+#We set both data frames columns to the same name before merging
+> names(fieldwork_df)[8] <- "id"
+> names(lab_df)[4] <- "id"
+
+#Work on lab form (analytes) Remove unnecessary columns (i.e. col X1,X2 etc)
+> lab_df_col = subset (lab_df, select = -c(X1,X2,X3,X5,X6,X7,X8,X9,X10,X11,X12,X14,X15,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26,X27,X28,X29,X30))
+
+#We need to reshapet the lab table so that we can get all values back into an excel sheet.
+#Fetch analyte names from X13 and values from X16.
+> new_lab <- lab_df_col %>% pivot_wider(names_from = X13, values_from = X16)
+
+#Now the analytes are presented in a good reshape. 
+#Lets merge the two datasets.
+> merged = merge(fieldwork_df, new_lab, all=TRUE) #OUTER JOIN - tar med alle også de som ikke matcher
+
+#Finally, create the excel sheet - file named "file.xslx"
+> write.xlsx(merged, 'file.xlsx', sheetName = "Sheet1", col.names = TRUE, row.names = TRUE, append = FALSE)
+
+#The file can be found in your working directory, if uncertain use
+> getwd()
+
+
+
 ```
