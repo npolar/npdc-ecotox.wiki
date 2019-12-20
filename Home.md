@@ -62,6 +62,6 @@ Name the template:
 
 # How to get data back
 
-1) At the moment the ecotox database is closed so you need to ask technically responsible for your data.
+## Via mapview
 
-2) In the future: Go to http://api-test.data.npolar.no/ecotox/fieldwork/?q=  Drill in on the data you need, f.ex. those connected with your template id number and select "csv" to get a full listing. Copy the data and import to excel.
+## Via the API (example in R)
