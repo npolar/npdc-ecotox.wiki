@@ -71,9 +71,11 @@ Name the template:
 > fieldwork_json <- GET("https://api.npolar.no/ecotox/fieldwork/?q=&filter-files.filename=polarmake_jan_ove_2008_lipid_pops.xls&format=json")
 > lab_json <- GET("https://api.npolar.no/lab/ecotox/?q=&filter-files.filename=Polarmake_Jan_Ove_2008_lipid_POPs.xls&format=json")
 
+#Convert to json
 > fieldwork_list <- (content(fieldwork_json))
 > lab_list <- (content(lab_json))
 
+#Go down some levels in the list structure
 > fieldwork = fieldwork_list[['feed']][['entries']]
 > lab = lab_list[['feed']][['entries']]
 
