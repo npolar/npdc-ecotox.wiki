@@ -91,6 +91,7 @@ Name the template:
 
 #We need to reshapet the lab table so that we can get all values back into an excel sheet.
 #Fetch analyte names from X13 and values from X16.
+> library(tidyr)
 > new_lab <- lab_df_col %>% pivot_wider(names_from = X13, values_from = X16)
 
 #Now the analytes are presented in a good reshape. 
