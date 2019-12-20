@@ -64,4 +64,4 @@ Name the template:
 
 ## Via mapview
 
-## Via the API (example in R)
+## Via the API (R language)
