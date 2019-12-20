@@ -106,6 +106,4 @@ Name the template:
 #The file can be found in your working directory, if uncertain use
 > getwd()
 
-
-
 ```
