@@ -101,6 +101,7 @@ Name the template:
 > merged = merge(fieldwork_df, new_lab, all=TRUE) #OUTER JOIN - tar med alle også de som ikke matcher
 
 #Finally, create the excel sheet - file named "file.xslx"
+> library(xlsx)
 > write.xlsx(merged, 'file.xlsx', sheetName = "Sheet1", col.names = TRUE, row.names = TRUE, append = FALSE)
 
 #The file can be found in your working directory, if uncertain use
