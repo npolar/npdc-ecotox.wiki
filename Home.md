@@ -88,17 +88,19 @@ Name the template:
 > names(fieldwork_df)[8] <- "id"
 > names(lab_df)[4] <- "id"
 
-#Work on lab form (analytes) Remove unnecessary columns (i.e. col X1,X2 etc)
-> lab_df_col = subset (lab_df, select = -c(X1,X2,X3,X5,X6,X7,X8,X9,X10,X11,X12,X14,X15,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26,X27,X28,X29,X30))
+#Work on lab form (analytes) Remove unnecessary columns (i.e. col X1,X2 etc -preferably, keep only three columns before pivoting (x-axis,Y-axis and table values)
+> lab_df_col = subset (lab_df, select = -c(X1,X2,X3,X5,X7,X8,X9,X10,X11,X12,X13,X14,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26,X27,X28,X29,X30,X31,X32))
 
-#We need to reshapet the lab table so that we can get all values back into an excel sheet.
-#Fetch analyte names from X13 and values from X16.
+#We need to reshape the lab table so that we can get all values back into an excel sheet.
+#We want a table with analytes on the x-axis and fieldwork-id on the y-axis.Analyte values
+#should be listed underneath each analyte.
 > library(tidyr)
-> new_lab <- lab_df_col %>% pivot_wider(names_from = X13, values_from = X16)
+> new_lab <- lab_df_col %>% pivot_wider(names_from = X15, values_from = X6)
 
-#Now the analytes are presented in a good reshape. 
+#Now the analytes are well reshaped. 
 #Lets merge the two datasets.
-> merged = merge(fieldwork_df, new_lab, all=TRUE) #OUTER JOIN - tar med alle også de som ikke matcher
+#OUTER JOIN - also include all entries with no match.
+> merged = merge(fieldwork_df, new_lab, all=TRUE) 
 
 #Finally, create the excel sheet - file named "file.xslx"
 > library(xlsx)
