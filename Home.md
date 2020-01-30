@@ -76,6 +76,7 @@ Name the template:
 > lab_list <- (content(lab_json))
 
 #Go down some levels in the list structure
+#Result is one long column only with all entries applied.
 > fieldwork = fieldwork_list[['feed']][['entries']]
 > lab = lab_list[['feed']][['entries']]
 
