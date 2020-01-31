@@ -67,47 +67,51 @@ Name the template:
 ## Via the API (R language)
 ```rlang
 #First we fetch the files from the API:
-> library(httr)
-> fieldwork_json <- GET("https://api.npolar.no/ecotox/fieldwork/?q=&filter-files.filename=polarmake_jan_ove_2008_lipid_pops.xls&format=json")
-> lab_json <- GET("https://api.npolar.no/lab/ecotox/?q=&filter-files.filename=Polarmake_Jan_Ove_2008_lipid_POPs.xls&format=json")
-
-#Convert to json
-> fieldwork_list <- (content(fieldwork_json))
-> lab_list <- (content(lab_json))
+#Receive as JSON file
+> library(jsonlite)
+> fieldwork_json = fromJSON("https://api-test.data.npolar.no/ecotox/fieldwork/?q=&filter-matrix=egg&format=json&limit=all")
+> lab_json = fromJSON("https://api-test.data.npolar.no/lab/ecotox/?q=&filter-matrix=egg&fields=id,database_sample_id,analyte,analyte_value&format=json&limit=all")
 
 #Go down some levels in the list structure
 #Result is one long column only with all entries applied.
-> fieldwork = fieldwork_list[['feed']][['entries']]
-> lab = lab_list[['feed']][['entries']]
+#Now we have two lists converted to data frames
+> fieldwork_df = fieldwork_json$feed$entries
+> lab_df = lab_json$feed$entries
 
-#Now we have two lists. We wish to convert them to data frames.
-> fieldwork_df <- data.frame(matrix(unlist(fieldwork), nrow=length(fieldwork),byrow=T), stringsAsFactors=FALSE)
-> lab_df <- data.frame(matrix(unlist(lab), nrow=length(lab),byrow=T), stringsAsFactors=FALSE)
+#To view the table headers
+> names(lab_df)
+To view the whole table (note the big V in View!)
+> View(fieldwork_df)
 
-#What binds the two files together is the field "database_sample_id_base". let's call it "id".
-#We set both data frames columns to the same name before merging
-> names(fieldwork_df)[8] <- "id"
-> names(lab_df)[4] <- "id"
+#If the result will contain a lot of rows, it is important to reduce the 
+#number of columns as much as possible.
+#Try to remove columns one by one:
+> fieldwork_df$schema <- NULL
+#or pick the columns to keep:
+> keeps_field <- c("people_responsible","NPI_sample_id","reference", "placename","latitude","longitude","species","event_date","id","age","species_identification","comment","project_group","egg_width","length","weight","bill_height","station_name")
+> fieldwork_write= fieldwork_df[ , keeps_field, drop = FALSE]
 
-#Work on lab form (analytes) Remove unnecessary columns (i.e. col X1,X2 etc -preferably, keep only three columns before pivoting (x-axis,Y-axis and table values)
-> lab_df_col = subset (lab_df, select = -c(X1,X2,X3,X5,X7,X8,X9,X10,X11,X12,X13,X14,X16,X17,X18,X19,X20,X21,X22,X23,X24,X25,X26,X27,X28,X29,X30,X31,X32))
-
-#We need to reshape the lab table so that we can get all values back into an excel sheet.
-#We want a table with analytes on the x-axis and fieldwork-id on the y-axis.Analyte values
-#should be listed underneath each analyte.
+#Only three columns can be used to pivot the analytes. Usually use these three.
+> keeps_lab <- c("analyte_value", "analyte","database_sample_id")
+> lab_write = lab_df[ , keeps_lab, drop = FALSE]
+#Pivot the analytes from the y-axis to the x-axis
 > library(tidyr)
-> new_lab <- lab_df_col %>% pivot_wider(names_from = X15, values_from = X6)
+> lab_pivot = reshape(lab_write, direction = "wide", idvar = "", timevar = "analyte")
 
-#Now the analytes are well reshaped. 
-#Lets merge the two datasets.
-#OUTER JOIN - also include all entries with no match.
-> merged = merge(fieldwork_df, new_lab, all=TRUE) 
+#Try to merge the two datasets unless the data frames are too big.
+#If so it must either be split in two or do a manually merge.
+> merged = merge(fieldwork_write, lab_pivot, all=TRUE) 
 
-#Finally, create the excel sheet - file named "file.xslx"
+#Finally, create the excel sheet - file here is named "file.xslx"
+#Note that with larger datasets your PC may run out of memory.
 > library(xlsx)
 > write.xlsx(merged, 'file.xlsx', sheetName = "Sheet1", col.names = TRUE, row.names = TRUE, append = FALSE)
 
-#The file can be found in your working directory, if uncertain use
+#If you run out of memory, try to save as a csv file instead.
+#Afterwards you can import it into Excel
+> write.csv(merged,"file.txt", row.names = FALSE)
+
+#The file can be found in your working directory, if uncertain where use
 > getwd()
 
 ```
