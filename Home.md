@@ -96,7 +96,7 @@ To view the whole table (note the big V in View!)
 > lab_write = lab_df[ , keeps_lab, drop = FALSE]
 #Pivot the analytes from the y-axis to the x-axis
 > library(tidyr)
-> lab_pivot = reshape(lab_write, direction = "wide", idvar = "", timevar = "analyte")
+> lab_pivot = reshape(lab_write, direction = "wide", idvar = "database_sample_id", timevar = "analyte")
 
 #Try to merge the two datasets unless the data frames are too big.
 #If so it must either be split in two or do a manually merge.
