@@ -126,6 +126,6 @@ To view the whole table (note the big V in View!)
 > getwd()
 
 ```
-# Importing a CSV file into Excel
+## Importing a CSV file into Excel
 See https://github.com/npolar/npdc-sighting/wiki/Import-from-CSV-to-Excel
 
