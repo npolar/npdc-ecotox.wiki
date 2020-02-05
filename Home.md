@@ -63,6 +63,7 @@ Name the template:
 # How to get data back
 
 ## Via mapview
+https://data.npolar.no/mapview/
 
 ## Via the API (R language)
 ```rlang
