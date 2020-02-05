@@ -127,4 +127,5 @@ To view the whole table (note the big V in View!)
 
 ```
 # Importing a CSV file into Excel
+See https://github.com/npolar/npdc-sighting/wiki/Import-from-CSV-to-Excel
 
