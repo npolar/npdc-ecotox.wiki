@@ -126,5 +126,5 @@ To view the whole table (note the big V in View!)
 > getwd()
 
 ```
+# Importing a CSV file into Excel
 
-Finally importing a CSV file into Excel:
