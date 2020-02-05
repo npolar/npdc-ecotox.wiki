@@ -72,7 +72,7 @@ https://data.npolar.no/mapview/
 #Receive as JSON file
 > library(jsonlite)
 > fieldwork_json = fromJSON("https://api-test.data.npolar.no/ecotox/fieldwork/?q=&filter-matrix=egg&format=json&limit=all")
-> lab_json = fromJSON("https://api-test.data.npolar.no/lab/ecotox/?q=&filter-matrix=egg&fields=id,database_sample_id,analyte,analyte_value&format=json&limit=all")
+> lab_json = fromJSON("https://api-test.data.npolar.no/lab/ecotox/?q=&filter-matrix=egg&fields=id,database_sample_id,analyte,analyte_value,fat_percentage,unit&format=json&limit=all")
 
 #Go down some levels in the list structure
 #Result is one long column only with all entries applied.
@@ -93,8 +93,10 @@ To view the whole table (note the big V in View!)
 > keeps_field <- c("people_responsible","NPI_sample_id","reference", "placename","latitude","longitude","species","event_date","id","age","species_identification","comment","project_group","egg_width","length","weight","bill_height","station_name")
 > fieldwork_write= fieldwork_df[ , keeps_field, drop = FALSE]
 
-#Only three columns can be used to pivot the analytes. Usually use these three.
-> keeps_lab <- c("analyte_value", "analyte","database_sample_id")
+#Only three columns can be used to pivot the analytes. Usually use at least
+#"analyte_value", "analyte","database_sample_id", but more can be added
+#like "fat_percentage", "unit" etc.
+> keeps_lab <- c("analyte_value", "analyte","database_sample_id","unit")
 > lab_write = lab_df[ , keeps_lab, drop = FALSE]
 #Pivot the analytes from the y-axis to the x-axis
 > library(tidyr)
