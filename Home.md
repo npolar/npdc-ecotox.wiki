@@ -98,9 +98,18 @@ To view the whole table (note the big V in View!)
 > library(tidyr)
 > lab_pivot = reshape(lab_write, direction = "wide", idvar = "database_sample_id", timevar = "analyte")
 
+#Rename fieldwork_write column id to database_sample_id so R can merge besed on this column
+> library(tidyverse)
+> fieldwork_col_conv = fieldwork_write %>% rename (id = database_sample_id)
+
+#To avoid spending too long time in merging, I found it wise to sort the two
+#database_sample_id columns
+> lab_merge = lab_pivot[order(lab_pivot$database_sample_id),]
+> fieldwork_merge = fieldwork_col_conv[order(fieldwork_col_conv$database_sample_id),]
+
 #Try to merge the two datasets unless the data frames are too big.
 #If so it must either be split in two or do a manually merge.
-> merged = merge(fieldwork_write, lab_pivot, all=TRUE) 
+> merged = merge(fieldwork_merge, lab_merge, all=TRUE) 
 
 #Finally, create the excel sheet - file here is named "file.xslx"
 #Note that with larger datasets your PC may run out of memory.
