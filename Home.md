@@ -96,7 +96,7 @@ To view the whole table (note the big V in View!)
 #Only three columns can be used to pivot the analytes. Usually use at least
 #"analyte_value", "analyte","database_sample_id", but more can be added
 #like "fat_percentage", "unit" etc.
-> keeps_lab <- c("analyte_value", "analyte","database_sample_id","unit")
+> keeps_lab <- c("analyte_value", "analyte","database_sample_id","unit","id")
 > lab_write = lab_df[ , keeps_lab, drop = FALSE]
 #Pivot the analytes from the y-axis to the x-axis
 > library(tidyr)
@@ -104,7 +104,7 @@ To view the whole table (note the big V in View!)
 
 #Rename fieldwork_write column id to database_sample_id so R can merge besed on this column
 > library(tidyverse)
-> fieldwork_col_conv = fieldwork_write %>% rename (id = database_sample_id)
+> fieldwork_col_conv = fieldwork_write %>% rename (database_sample_id = id)
 
 #To avoid spending too long time in merging, I found it wise to sort the two
 #database_sample_id columns
