@@ -126,8 +126,32 @@ To view the whole table (note the big V in View!)
 
 #The file can be found in your working directory, if uncertain where use
 > getwd()
-
 ```
+
+
+## Via the API v2 (R language)
+```rlang
+#First we fetch the files from the API:
+#Receive as JSON file
+> library(jsonlite)
+> fieldwork_json = fromJSON("https://api-test.data.npolar.no/ecotox/fieldwork/?q=&filter-matrix=egg&format=json&limit=all")
+> lab_json = fromJSON("https://api-test.data.npolar.no/lab/ecotox/?q=&filter-matrix=egg&fields=id,database_sample_id,analyte,analyte_value,fat_percentage,unit&format=json&limit=all")
+...
+```
+
+## Examples:
+
+### Search for parameters:
+https://v2-api.npolar.no/colony/seabird/_all_/observation/_search?and=dynamicProperties.colonyName:Zukovskijfjella&and=dynamicProperties.platform:boat
+
+### Get the right parameters, see (also technical):
+https://gitlab.npolar.no/eds/other/v2-jsonschema/-/blob/development/biology/fielddata/fielddata.v1.0.5.json
+
+https://gitlab.npolar.no/eds/other/v2-jsonschema/-/blob/development/biology/fielddata/ecotox.v1.0.5.json
+
+
+
+
 ## Importing a CSV file into Excel
 See https://github.com/npolar/npdc-sighting/wiki/Import-from-CSV-to-Excel
 
