@@ -138,12 +138,19 @@ To view the whole table (note the big V in View!)
 > lab_json = fromJSON("https://api-test.data.npolar.no/lab/ecotox/?q=&filter-matrix=egg&fields=id,database_sample_id,analyte,analyte_value,fat_percentage,unit&format=json&limit=all")
 ...
 ```
+### How to get the https links
+In order to get the data you will need the https link from the fieldwork database and the ecotox lab database along with the search you are looking for. Below are some hint on how-to construct these links.
 
-## Examples:
+2) How to get the query string: Examples, search for parameters:
 
-### Search for parameters, examples:
+Ecotox fieldwork database, search for glaucous gulls and matrix plasma:
+https://v2-api.npolar.no/biology/fielddata/_search?and=scientificName:Larus+hyperboreus&and=dynamicProperties.matrix:plasma
 
-Seabird observations database, search for colony Zukovskijfjella, counting from boat:
+https://v2-api.npolar.no/biology/fielddata/_all_/ecotox/_search?and=scientificName:Larus+hyperboreus&and=dynamicProperties.matrix:plasma
+
+
+
+Seabird observations database is an open database so in contrast to ecotox/fieldwork you can experiment with how to create valid search here. Search for colony Zukovskijfjella, counting from boat f.ex.
 
 https://v2-api.npolar.no/colony/seabird/_all_/observation/_search?and=dynamicProperties.colonyName:Zukovskijfjella&and=dynamicProperties.platform:boat
 
@@ -152,19 +159,20 @@ Seabird observations database, search for counting from boat and only for specie
 https://v2-api.npolar.no/colony/seabird/_all_/observation/_search?and=dynamicProperties.platform:boat&and=scientificName:Cepphus+grylle
 
 
-## How to set up the query parameters in a search (very technical):
+## How to carry out the search part of the link (very technical):
 
 https://v2-api.npolar.no/colony/seabird/_all_/observation/_doc
 
-### JSON schemas for fieldwork and ecotox lab databases (also very technical):
+### How to find which database parameter to use? JSON schemas for fieldwork and ecotox lab databases (technical):
 
 https://gitlab.npolar.no/eds/other/v2-jsonschema/-/blob/development/biology/fielddata/fielddata.v1.0.5.json
 
 https://gitlab.npolar.no/eds/other/v2-jsonschema/-/blob/development/biology/fielddata/ecotox.v1.0.5.json
 
-
+Alternatively, find the parameters directly from the databases, at http://hanna.npolar.no:5601
 
 
 ## Importing a CSV file into Excel
+Finally, when you have the CSV extracted from R, conversion to Excel is simple:
 See https://github.com/npolar/npdc-sighting/wiki/Import-from-CSV-to-Excel
 
