@@ -129,7 +129,7 @@ To view the whole table (note the big V in View!)
 ```
 
 
-## Via the API v2, v2-api.npolar.no (R language)
+## Via the API v2, https://v2-api.npolar.no (R language)
 ```rlang
 #First we fetch the files from the API:
 #Receive as JSON file
@@ -139,9 +139,7 @@ To view the whole table (note the big V in View!)
 ...
 ```
 ### How to get the https links
-In order to get the data you will need the https link from the fieldwork database and the ecotox lab database along with the search you are looking for. Below are some hint on how-to construct these links.
-
-How to get the query string: Examples, search for parameters:
+In order to get the data you will need the https link from the fieldwork database and the ecotox lab database along with the search you are looking for. Below are some example on how to construct these links.
 
 Ecotox fieldwork database, search for glaucous gulls and matrix plasma:
 
@@ -149,13 +147,17 @@ https://v2-api.npolar.no/biology/fielddata/_search?and=scientificName:Larus+hype
 
 https://v2-api.npolar.no/biology/fielddata/_all_/ecotox/_search?and=scientificName:Larus+hyperboreus&and=dynamicProperties.matrix:plasma
 
+Note that in order to get the data, you must be logged in. A way or seeing that you get something back could be to use curl from the command line (must be installed):
 
+```
+curl GET "https://v2-api.npolar.no/biology/fielddata/_all_/ecotox/_search?and=scientificName:Larus+hyperboreus&and=dynamicProperties.matrix:plasma" -u your.email.address@npolar.no
 
-Seabird observations database is an open database so in contrast to ecotox/fieldwork you can experiment with how to create valid search here. Search for colony Zukovskijfjella, counting from boat f.ex.
+```
+Seabird observations database is an open database (no login required) so in contrast to ecotox/fieldwork you can experiment with how to create valid searches. F.ex. search for colony Zukovskijfjella, counting from boat:
 
 https://v2-api.npolar.no/colony/seabird/_all_/observation/_search?and=dynamicProperties.colonyName:Zukovskijfjella&and=dynamicProperties.platform:boat
 
-Seabird observations database, search for counting from boat and only for species black guillemot:
+Seabird observations database, search for counting from boat and only for the species black guillemot:
 
 https://v2-api.npolar.no/colony/seabird/_all_/observation/_search?and=dynamicProperties.platform:boat&and=scientificName:Cepphus+grylle
 
@@ -171,6 +173,8 @@ https://gitlab.npolar.no/eds/other/v2-jsonschema/-/blob/development/biology/fiel
 https://gitlab.npolar.no/eds/other/v2-jsonschema/-/blob/development/biology/fielddata/ecotox.v1.0.5.json
 
 Alternatively, find the parameters directly from the databases, at http://hanna.npolar.no:5601
+
+Please note that all our biology databases use parameters that applies from the [Darwin Core standard](https://dwc.tdwg.org/terms/).
 
 
 ## Importing a CSV file into Excel
