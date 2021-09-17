@@ -166,7 +166,7 @@ https://v2-api.npolar.no/colony/seabird/_all_/observation/_search?and=dynamicPro
 
 https://v2-api.npolar.no/colony/seabird/_all_/observation/_doc
 
-### How to find which database parameter to use? JSON schemas for fieldwork and ecotox lab databases (technical):
+### How to find which database parameter to use? JSON schemas for fieldwork,ecotox and seabird observation databases (technical):
 
 https://gitlab.npolar.no/eds/other/v2-jsonschema/-/blob/development/biology/fielddata/fielddata.v1.0.5.json
 
