@@ -129,16 +129,19 @@ To view the whole table (note the big V in View!)
 ```
 
 
-## Via the API v2, https://v2-api.npolar.no (R language)
-```rlang
-#First we fetch the files from the API:
-#Receive as JSON file
-> library(jsonlite)
-> fieldwork_json = fromJSON("https://api-test.data.npolar.no/ecotox/fieldwork/?q=&filter-matrix=egg&format=json&limit=all")
-> lab_json = fromJSON("https://api-test.data.npolar.no/lab/ecotox/?q=&filter-matrix=egg&fields=id,database_sample_id,analyte,analyte_value,fat_percentage,unit&format=json&limit=all")
-...
-```
-### How to get the https links
+## Via the API v2, https://v2-api.npolar.no 
+
+This data is behind a login - this means that in order to get the data you need to use the same login as for NPDC aka https://data.npolar.no. You also need access to download ecotox data. Ask if you likely do not have these rights.
+
+For ecotox there are two databases:
+
+The field data: https://v2-api.npolar.no/biology/fielddata/
+
+The lab ecotox results: https://v2-api.npolar.no/biology/fielddata/_all_/ecotox
+
+For search all links starts with these links and in addition you need to do a search for the specific data you are looking for, say a species, a project, a matrix type etc.
+
+### How to get the links
 In order to get the data you will need the https link from the fieldwork database and the ecotox lab database along with the search you are looking for. Below are some example on how to construct these links.
 
 Ecotox fieldwork database, search for glaucous gulls and matrix plasma:
@@ -147,10 +150,10 @@ https://v2-api.npolar.no/biology/fielddata/_search?and=scientificName:Larus+hype
 
 https://v2-api.npolar.no/biology/fielddata/_all_/ecotox/_search?and=scientificName:Larus+hyperboreus&and=dynamicProperties.matrix:plasma
 
-Note that in order to get the data, you must be logged in. A way or seeing that you get something back could be to use curl from the command line (must be installed):
+Download the program [Curl](https://curl.se/) to get your data and store it on a file (called ecotoxdata in the example) in your current directory:
 
 ```
-curl GET "https://v2-api.npolar.no/biology/fielddata/_all_/ecotox/_search?and=scientificName:Larus+hyperboreus&and=dynamicProperties.matrix:plasma" -u your.email.address@npolar.no
+curl GET "https://v2-api.npolar.no/biology/fielddata/_all_/ecotox/_search?and=scientificName:Larus+hyperboreus&and=dynamicProperties.matrix:plasma&verbose=true&page=.."  -u your.email.address@npolar.no  > ecotoxdata
 
 ```
 Seabird observations database is an open database (no login required) so in contrast to ecotox/fieldwork you can experiment with how to create valid searches. F.ex. search for colony Zukovskijfjella, counting from boat:
@@ -162,7 +165,7 @@ Seabird observations database, search for counting from boat and only for the sp
 https://v2-api.npolar.no/colony/seabird/_all_/observation/_search?and=dynamicProperties.platform:boat&and=scientificName:Cepphus+grylle
 
 
-### How to carry out the search (very technical):
+### How to carry out all the search options (very technical):
 
 https://v2-api.npolar.no/colony/seabird/_all_/observation/_doc
 
