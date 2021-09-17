@@ -141,10 +141,19 @@ To view the whole table (note the big V in View!)
 
 ## Examples:
 
-### Search for parameters:
+### Search for parameters, examples:
+
+Seabird observations database, search for colony Zukovskijfjella, counting from boat:
+
 https://v2-api.npolar.no/colony/seabird/_all_/observation/_search?and=dynamicProperties.colonyName:Zukovskijfjella&and=dynamicProperties.platform:boat
 
-### Get the right parameters, see (also technical):
+
+## How to set up the query parameters in a search (very technical):
+
+https://v2-api.npolar.no/colony/seabird/_all_/observation/_doc
+
+### JSON schemas for fieldwork and ecotox lab databases (also very technical):
+
 https://gitlab.npolar.no/eds/other/v2-jsonschema/-/blob/development/biology/fielddata/fielddata.v1.0.5.json
 
 https://gitlab.npolar.no/eds/other/v2-jsonschema/-/blob/development/biology/fielddata/ecotox.v1.0.5.json
