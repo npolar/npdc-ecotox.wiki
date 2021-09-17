@@ -156,6 +156,11 @@ Download the program [Curl](https://curl.se/) to get your data and store it on a
 curl GET "https://v2-api.npolar.no/biology/fielddata/_all_/ecotox/_search?and=scientificName:Larus+hyperboreus&and=dynamicProperties.matrix:plasma&verbose=true&page=.."  -u your.email.address@npolar.no  > ecotoxdata
 
 ```
+
+### How to carry out all the search options (very technical):
+
+https://v2-api.npolar.no/colony/seabird/_all_/observation/_doc
+
 Seabird observations database is an open database (no login required) so in contrast to ecotox/fieldwork you can experiment with how to create valid searches. F.ex. search for colony Zukovskijfjella, counting from boat:
 
 https://v2-api.npolar.no/colony/seabird/_all_/observation/_search?and=dynamicProperties.colonyName:Zukovskijfjella&and=dynamicProperties.platform:boat
@@ -164,10 +169,6 @@ Seabird observations database, search for counting from boat and only for the sp
 
 https://v2-api.npolar.no/colony/seabird/_all_/observation/_search?and=dynamicProperties.platform:boat&and=scientificName:Cepphus+grylle
 
-
-### How to carry out all the search options (very technical):
-
-https://v2-api.npolar.no/colony/seabird/_all_/observation/_doc
 
 ### How to find which database parameter to use? JSON schemas for fieldwork,ecotox and seabird observation databases (technical):
 
