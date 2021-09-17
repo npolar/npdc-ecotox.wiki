@@ -141,9 +141,10 @@ To view the whole table (note the big V in View!)
 ### How to get the https links
 In order to get the data you will need the https link from the fieldwork database and the ecotox lab database along with the search you are looking for. Below are some hint on how-to construct these links.
 
-2) How to get the query string: Examples, search for parameters:
+How to get the query string: Examples, search for parameters:
 
 Ecotox fieldwork database, search for glaucous gulls and matrix plasma:
+
 https://v2-api.npolar.no/biology/fielddata/_search?and=scientificName:Larus+hyperboreus&and=dynamicProperties.matrix:plasma
 
 https://v2-api.npolar.no/biology/fielddata/_all_/ecotox/_search?and=scientificName:Larus+hyperboreus&and=dynamicProperties.matrix:plasma
