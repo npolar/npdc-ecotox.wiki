@@ -139,7 +139,7 @@ The field data: https://v2-api.npolar.no/biology/fielddata/
 
 The lab ecotox results: https://v2-api.npolar.no/biology/fielddata/_all_/ecotox
 
-For search all links starts with these links and in addition you need to do a search for the specific data you are looking for, say a species, a project, a matrix type etc.
+For search all links starts with these links and in addition you need get search parameters for the specific data you are looking for, say a species, a project, a matrix type etc.
 
 ### How to get the links
 In order to get the data you will need the https link from the fieldwork database and the ecotox lab database along with the search you are looking for. Below are some example on how to construct these links.
