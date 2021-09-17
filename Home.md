@@ -66,7 +66,7 @@ Name the template:
 Looking for a map presentation or want to look at the original Excel files? Try mapview: 
 https://data.npolar.no/mapview/
 
-## Via the API https://api.npolar.no (R language)
+## Via the API, https://api.npolar.no (R language)
 ```rlang
 #First we fetch the files from the API:
 #Receive as JSON file
@@ -129,7 +129,7 @@ To view the whole table (note the big V in View!)
 ```
 
 
-## Via the API v2 v2-api.npolar.no (R language)
+## Via the API v2, v2-api.npolar.no (R language)
 ```rlang
 #First we fetch the files from the API:
 #Receive as JSON file
