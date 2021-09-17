@@ -162,7 +162,7 @@ Seabird observations database, search for counting from boat and only for the sp
 https://v2-api.npolar.no/colony/seabird/_all_/observation/_search?and=dynamicProperties.platform:boat&and=scientificName:Cepphus+grylle
 
 
-### How to carry out the search part of the link (very technical):
+### How to carry out the search (very technical):
 
 https://v2-api.npolar.no/colony/seabird/_all_/observation/_doc
 
@@ -172,9 +172,14 @@ https://gitlab.npolar.no/eds/other/v2-jsonschema/-/blob/development/biology/fiel
 
 https://gitlab.npolar.no/eds/other/v2-jsonschema/-/blob/development/biology/fielddata/ecotox.v1.0.5.json
 
+https://gitlab.npolar.no/eds/other/v2-jsonschema/-/blob/development/colony/seabird/colony.v0.1.0.json
+
+https://gitlab.npolar.no/eds/other/v2-jsonschema/-/blob/development/colony/seabird/colony_observation.v0.1.0.json
+
+
 Alternatively, find the parameters directly from the databases, at http://hanna.npolar.no:5601
 
-Please note that all our biology databases use parameters that applies from the [Darwin Core standard](https://dwc.tdwg.org/terms/).
+Please note that all our biology databases adhere to the [Darwin Core standard](https://dwc.tdwg.org/terms/).
 
 
 ## Importing a CSV file into Excel
