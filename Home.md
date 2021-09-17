@@ -147,6 +147,10 @@ Seabird observations database, search for colony Zukovskijfjella, counting from 
 
 https://v2-api.npolar.no/colony/seabird/_all_/observation/_search?and=dynamicProperties.colonyName:Zukovskijfjella&and=dynamicProperties.platform:boat
 
+Seabird observations database, search for counting from boat and only for species black guillemot:
+
+https://v2-api.npolar.no/colony/seabird/_all_/observation/_search?and=dynamicProperties.platform:boat&and=scientificName:Cepphus+grylle
+
 
 ## How to set up the query parameters in a search (very technical):
 
