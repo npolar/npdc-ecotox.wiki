@@ -160,7 +160,7 @@ Seabird observations database, search for counting from boat and only for specie
 https://v2-api.npolar.no/colony/seabird/_all_/observation/_search?and=dynamicProperties.platform:boat&and=scientificName:Cepphus+grylle
 
 
-## How to carry out the search part of the link (very technical):
+### How to carry out the search part of the link (very technical):
 
 https://v2-api.npolar.no/colony/seabird/_all_/observation/_doc
 
