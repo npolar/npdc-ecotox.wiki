@@ -146,9 +146,21 @@ In order to get the data you will need the https link from the fieldwork databas
 
 Ecotox fieldwork database, search for glaucous gulls and matrix plasma:
 
-https://v2-api.npolar.no/biology/fielddata/_search?and=scientificName:Larus+hyperboreus&and=dynamicProperties.matrix:plasma
+https://v2-api.npolar.no/biology/fielddata/_search?and=scientificName:Larus+hyperboreus&and=dynamicProperties.matrix:plasma&verbose=true&page=..&type=feed
 
-https://v2-api.npolar.no/biology/fielddata/_all_/ecotox/_search?and=scientificName:Larus+hyperboreus&and=dynamicProperties.matrix:plasma
+https://v2-api.npolar.no/biology/fielddata/_all_/ecotox/_search?and=scientificName:Larus+hyperboreus&and=dynamicProperties.matrix:plasma&page=..
+
+Get all data for project MOSJ (only the field database has this the parameter projectName) :
+
+https://v2-api.npolar.no/biology/fielddata/_search?and=dynamicProperties.projectName:MOSJ&verbose=true&page=..
+
+&page=.. means all data, not just the first page.
+
+&verbose=true means include all metadata as well.
+
+&type=feed means download as nd-json.
+
+### Curl
 
 Download the program [Curl](https://curl.se/) to get your data and store it on a file (called ecotoxdata in the example) in your current directory:
 
