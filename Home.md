@@ -156,6 +156,7 @@ Download the program [Curl](https://curl.se/) to get your data and store it on a
 curl GET "https://v2-api.npolar.no/biology/fielddata/_all_/ecotox/_search?and=scientificName:Larus+hyperboreus&and=dynamicProperties.matrix:plasma&verbose=true&page=.."  -u your.email.address@npolar.no  > ecotoxdata
 
 ```
+Remember to substitute your.email.address@npolar.no with your npolar.no email address.
 
 ### How to carry out all the search options (very technical):
 
