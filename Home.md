@@ -60,11 +60,7 @@ Name the template:
 3) Mostly cruise-based fieldwork: Fill in expedition information (parent of dataset) in https://data.npolar.no/expedition to combine your data with other researcher's data taken at the same time and place. 
 
 
-# How to get data back
-
-## Via mapview
-Looking for a map presentation or want to look at the original Excel files? Try mapview: 
-https://data.npolar.no/mapview/
+# How to get data back API version 1
 
 ## Via the API, https://api.npolar.no (R language)
 ```rlang
@@ -127,8 +123,11 @@ To view the whole table (note the big V in View!)
 #The file can be found in your working directory, if uncertain where use
 > getwd()
 ```
+## Via maps (mapview)
+Looking for a map presentation or want to look at the original Excel files? Try mapview: 
+https://data.npolar.no/mapview/
 
-
+# How to get data back API version 2
 ## Via the API v2, https://v2-api.npolar.no 
 
 This data is behind a login - this means that in order to get the data you need to use the same login as for NPDC aka https://data.npolar.no. You also need access to download ecotox data. Ask if you likely do not have these rights.
