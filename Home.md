@@ -143,6 +143,8 @@ The lab ecotox results: https://v2-api.npolar.no/biology/fielddata/_all_/ecotox
 Download the program [Curl](https://curl.se/) to get your data and store it on a file (called ecotoxdata in the example) in your current directory:
 
 ```
+curl GET "https://v2-api.npolar.no/biology/fielddata/_search?and=scientificName:Larus+hyperboreus&and=dynamicProperties.matrix:plasma&verbose=true&page=.."  -u siri.uldal@npolar.no  > fieldworkdata
+
 curl GET "https://v2-api.npolar.no/biology/fielddata/_all_/ecotox/_search?and=scientificName:Larus+hyperboreus&and=dynamicProperties.matrix:plasma&verbose=true&page=.."  -u your.email.address@npolar.no  > ecotoxdata
 
 ```
