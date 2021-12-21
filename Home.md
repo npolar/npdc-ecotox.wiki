@@ -128,6 +128,50 @@ Looking for a map presentation or want to look at the original Excel files? Try 
 https://data.npolar.no/mapview/
 
 # How to get data back API version 2
+## Via R lang and Excel merge
+```
+# Download two databases - fieldwork with info about fieldtrips and registered measurements,
+# lab with ecotox lab results. They are too large to be merged with R -it has to be done afterwards
+# in Excel.
+> library(jsonlite)
+> fieldwork_json = fromJSON("https://v2-api.npolar.no/biology/fielddata/?page=..&includeData=true")
+> lab_json = fromJSON("https://v2-api.npolar.no/biology/fielddata/_all_/ecotox/?page=..&includeData=true")
+
+# Traverse JSON hierarchy
+> fieldwork_df = fieldwork_json$items$data
+> lab_df = lab_json$items$data
+
+# Control by using View and see columns by using names
+> View(fieldwork_df)
+> View(lab_df)
+> names(fieldwork_df)
+> names(lab_df)
+
+#flatten the lab table to avoid two fields both named dynamicProperties when merging
+> lab_df_flat = flatten(lab_df, recursive = TRUE)
+
+# The schemas both use Darwin core, hence some columns from lab database needs to be renamed before merge.
+# I suggest renaming rather than delete for control. When you have confirmed that they are indeed duplicates
+# to fieldwork_df.eventID, scientificName and rightsholder they can be removed.
+> library(dplyr)
+lab_df_flat <- lab_df_flat %>% rename(eventIDLab = eventID)
+lab_df_flat <- lab_df_flat %>% rename(scientificNameLab = scientificName)
+lab_df_flat <- lab_df_flat %>% rename(rightsholderLab = rightsholder)
+lab_df_flat <- lab_df_flat %>% rename(fieldnumberLab = fieldnumber)
+lab_df_flat <- lab_df_flat %>% rename(dynamicProperties.matrixLab = dynamicProperties.matrix)
+lab_df_flat <- lab_df_flat %>% rename(dynamicProperties.responsibleLab = dynamicProperties.responsible)
+
+# Save as a csv file.
+# Afterwards you can import it into Excel
+> write.csv(fieldwork_df,"fieldwork.txt", row.names = FALSE)
+> write.csv(lab_df_flat,"lab.txt", row.names = FALSE)
+# The file can be found in your working directory, if uncertain where use
+> getwd()
+
+# Import both csv files into Excel and merge the two sheets there by linking fieldwork.eventID with lab.eventIDLab.
+# Aka normally several lab.eventIDLab can be linked with one fieldwork.eventID.
+```
+
 ## Via the API v2, https://v2-api.npolar.no 
 
 This data is behind a login - this means that in order to get the data you need to use the same login as for NPDC aka https://data.npolar.no. You also need access to download ecotox data. Ask if you likely do not have these rights.
