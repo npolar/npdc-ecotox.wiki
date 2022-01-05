@@ -133,27 +133,28 @@ https://data.npolar.no/mapview/
 # Download two databases - fieldwork with info about fieldtrips and registered measurements,
 # lab with ecotox lab results. They are too large to be merged with R -it has to be done afterwards
 # in Excel.
-> library(jsonlite)
-> fieldwork_json = fromJSON("https://v2-api.npolar.no/biology/fielddata/?page=..&includeData=true")
-> lab_json = fromJSON("https://v2-api.npolar.no/biology/fielddata/_all_/ecotox/?page=..&includeData=true")
+
+library(jsonlite)
+library(openxlsx)
+library(dplyr)
+
+fieldwork_json = fromJSON("https://v2-api.npolar.no/biology/fielddata/?page=..&includeData=true")
+lab_json = fromJSON("https://v2-api.npolar.no/biology/fielddata/_all_/ecotox/?page=..&includeData=true")
 
 # Traverse JSON hierarchy
-> fieldwork_df = fieldwork_json$items$data
-> lab_df = lab_json$items$data
+fieldwork_df = fieldwork_json$items$data
+lab_df = lab_json$items$data
 
 # Control by using View and see columns by using names
-> View(fieldwork_df)
-> View(lab_df)
-> names(fieldwork_df)
-> names(lab_df)
-
-#flatten the lab table to avoid two fields both named dynamicProperties when merging
-> lab_df_flat = flatten(lab_df, recursive = TRUE)
+View(fieldwork_df)
+head(fieldwork_df, 5)
+names(fieldwork_df)
+field_df_flat = flatten(fieldwork_df, recursive = TRUE)
+lab_df_flat = flatten(lab_df, recursive = TRUE)
 
 # The schemas both use Darwin core, hence some columns from lab database needs to be renamed before merge.
 # I suggest renaming rather than delete for control. When you have confirmed that they are indeed duplicates
 # to fieldwork_df.eventID, scientificName and rightsholder they can be removed.
-> library(dplyr)
 lab_df_flat <- lab_df_flat %>% rename(eventIDLab = eventID)
 lab_df_flat <- lab_df_flat %>% rename(scientificNameLab = scientificName)
 lab_df_flat <- lab_df_flat %>% rename(rightsholderLab = rightsholder)
@@ -161,15 +162,20 @@ lab_df_flat <- lab_df_flat %>% rename(fieldNumberLab = fieldNumber)
 lab_df_flat <- lab_df_flat %>% rename(dynamicProperties.matrixLab = dynamicProperties.matrix)
 lab_df_flat <- lab_df_flat %>% rename(dynamicProperties.responsibleLab = dynamicProperties.responsible)
 
-# Save as a csv file.
-# Afterwards you can import it into Excel
-> write.csv(fieldwork_df,"fieldwork.txt", row.names = FALSE)
-> write.csv(lab_df_flat,"lab.txt", row.names = FALSE)
-# The file can be found in your working directory, if uncertain where use
-> getwd()
+# Save as a excel file.
+write.xlsx(field_df_flat, file = "Field.xlsx")
+write.xlsx(lab_df_flat, file = "Lab.xlsx")
 
-# Import both csv files into Excel and merge the two sheets there by linking fieldwork.eventID with lab.eventIDLab.
+# Save as a csv file.
+write.csv(field_df_flat, "field.txt", row.names = FALSE)
+write.csv(lab_df_flat, "lab.txt", row.names = FALSE)
+
+# The file can be found in your working directory, if uncertain where use
+getwd()
+
+# To merge the two import both csv files into Excel and merge the two sheets by linking fieldwork.eventID with lab.eventIDLab.
 # Aka normally several lab.eventIDLab can be linked with one fieldwork.eventID.
+# Since the files are so big, it can probably only be done by downloading a smaller subset.
 ```
 
 ## Via the API v2, https://v2-api.npolar.no 
