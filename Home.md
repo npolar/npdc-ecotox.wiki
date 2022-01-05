@@ -176,6 +176,10 @@ getwd()
 # To merge the two import both csv files into Excel and merge the two sheets by linking fieldwork.eventID with lab.eventIDLab.
 # Aka normally several lab.eventIDLab can be linked with one fieldwork.eventID.
 # Since the files are so big, it can probably only be done by downloading a smaller subset.
+
+# How to check you have received all rows? Try:
+# curl -s 'https://v2-api.npolar.no/biology/fielddata/?type=feed&page=..' | wc -l
+# curl -s 'https://v2-api.npolar.no/biology/fielddata/_all_/ecotox/?type=feed&page=..' | wc -l 
 ```
 
 ## Via the API v2, https://v2-api.npolar.no 
