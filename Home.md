@@ -134,7 +134,7 @@ https://data.npolar.no/mapview/
 # lab with ecotox lab results. They are too large to be merged with R -it has to be done afterwards
 # in Excel.
 
-# Fetch libraries, if you don't have them they can be imported with install.packages('jsonlite') etc ..
+# Fetch libraries, if you don't have them they can be imstalled with command "install.packages('jsonlite')" etc.
 library(jsonlite)
 library(openxlsx)
 library(dplyr)
