@@ -157,7 +157,7 @@ https://data.npolar.no/mapview/
 lab_df_flat <- lab_df_flat %>% rename(eventIDLab = eventID)
 lab_df_flat <- lab_df_flat %>% rename(scientificNameLab = scientificName)
 lab_df_flat <- lab_df_flat %>% rename(rightsholderLab = rightsholder)
-lab_df_flat <- lab_df_flat %>% rename(fieldnumberLab = fieldnumber)
+lab_df_flat <- lab_df_flat %>% rename(fieldNumberLab = fieldNumber)
 lab_df_flat <- lab_df_flat %>% rename(dynamicProperties.matrixLab = dynamicProperties.matrix)
 lab_df_flat <- lab_df_flat %>% rename(dynamicProperties.responsibleLab = dynamicProperties.responsible)
 
